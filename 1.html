@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade HTML, CSS e JavaScript</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        form {
+            margin-top: 15px;
+        }
+
+        input {
+            margin-bottom: 10px;
+            padding: 5px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #gatinho {
+            margin-top: 20px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Título e parágrafo -->
+    <h1>Lucas Felau Mazzini</h1>
+
+    <p>
+        Meu nome é Lucas, gosto de tecnologia, programação e jogos.
+        Também gosto de aprender coisas novas e desenvolver projetos criativos.
+    </p>
+
+    <!-- 2. Lista não ordenada -->
+    <h2>Meus Hobbies</h2>
+
+    <ul>
+        <li>Jogar videogame</li>
+        <li>Ouvir música</li>
+        <li>Programar</li>
+        <li>Assistir filmes</li>
+        <li>Andar de bicicleta</li>
+    </ul>
+
+    <!-- 3. Lista ordenada -->
+    <h2>Como Fazer Café</h2>
+
+    <ol>
+        <li>Ferver a água</li>
+        <li>Colocar o pó de café no filtro</li>
+        <li>Despejar a água quente</li>
+        <li>Esperar o café coar</li>
+        <li>Servir na xícara</li>
+    </ol>
+
+    <!-- 4. Imagem -->
+    <h2>Imagem</h2>
+
+    <img src="https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_1280.jpg" alt="Paisagem">
+
+    <!-- 5. Link -->
+    <h2>Link para o Google</h2>
+
+    <a href="https://www.google.com" target="_blank">
+        Abrir Google
+    </a>
+
+    <!-- 6. Tabela -->
+    <h2>Tabela de Pessoas</h2>
+
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Idade</th>
+            <th>Cidade</th>
+        </tr>
+
+        <tr>
+            <td>Lucas</td>
+            <td>18</td>
+            <td>Vinhedo</td>
+        </tr>
+
+        <tr>
+            <td>Maria</td>
+            <td>22</td>
+            <td>Campinas</td>
+        </tr>
+
+        <tr>
+            <td>João</td>
+            <td>25</td>
+            <td>São Paulo</td>
+        </tr>
+    </table>
+
+    <!-- 7. Formulário -->
+    <h2>Formulário</h2>
+
+    <form>
+        <label>Nome:</label><br>
+        <input type="text" placeholder="Digite seu nome"><br>
+
+        <label>E-mail:</label><br>
+        <input type="email" placeholder="Digite seu e-mail"><br>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    <!-- 8. Currículo -->
+    <h2>Currículo</h2>
+
+    <p><strong>Nome:</strong> Lucas Felau Mazzini</p>
+    <p><strong>Formação:</strong> Estudante de Tecnologia</p>
+    <p><strong>Experiência:</strong> Desenvolvimento de páginas web e projetos escolares</p>
+    <p><strong>Contato:</strong> lucas@email.com</p>
+
+    <!-- JavaScript -->
+    <script>
+
+        // 9. Mensagem de boas-vindas
+        alert("Bem-vindo ao site!");
+
+        // 10. Soma de dois números
+        let numero1 = Number(prompt("Digite o primeiro número:"));
+        let numero2 = Number(prompt("Digite o segundo número:"));
+
+        let soma = numero1 + numero2;
+
+        alert("A soma é: " + soma);
+
+        // 11. Verificar idade
+        let idade = Number(prompt("Digite sua idade:"));
+
+        if (idade >= 18) {
+            alert("Maior de idade");
+        } else {
+            alert("Menor de idade");
+        }
+
+        // 12. Contador de 1 até 10
+        for (let i = 1; i <= 10; i++) {
+            console.log(i);
+        }
+
+        // 13. API de Gatinhos
+        async function gerarGatinho() {
+
+            let resposta = await fetch(
+                "https://api.thecatapi.com/v1/images/search"
+            );
+
+            let dados = await resposta.json();
+
+            document.getElementById("gatinho").src = dados[0].url;
+        }
+
+    </script>
+
+    <!-- Botão do gatinho -->
+    <h2>Gerador de Gatinhos</h2>
+
+    <button onclick="gerarGatinho()">
+        Gerar Gatinho
+    </button>
+
+    <br><br>
+
+    <img id="gatinho" src="" alt="Imagem do Gatinho">
+
+</body>
+</html>
